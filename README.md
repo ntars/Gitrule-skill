@@ -18,7 +18,7 @@
 
 ## 仓库信息
 
-- 仓库描述（`简体中文 | English`）：一套覆盖项目全生命周期的通用规范模板：从立项、开发、文档、合规到发布运维与 AI 程序化调用 | A universal set of documentation templates covering the full project lifecycle, from planning and development to compliance, release, operations, and programmatic access.
+- 仓库描述（`简体中文 | English`）：覆盖项目全生命周期的通用规范模板：68 篇规范、12 种语言，附 CLI / MCP / Skill 接入 | A universal project-lifecycle documentation standard: 68 specs in 12 languages with CLI, MCP and Skill access.
 - 话题标签（20 个，仅英文）：`documentation`、`templates`、`markdown`、`github`、`guidelines`、`open-source`、`developer-tools`、`readme`、`specification`、`standards`、`best-practices`、`multilingual`、`software-development`、`project-management`、`code-review`、`changelog`、`versioning`、`compliance`、`contribution`、`ai-agents`
 
 ## 核心特性
