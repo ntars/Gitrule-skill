@@ -41,7 +41,9 @@
 
 ### 5.1 Repository-Kurzbeschreibung (description)
 
-- Gleiche Herkunft wie der Repository-Name, Satzmuster: `<was es tut> for <für wen>`.
+- Gleiche Herkunft wie der Repository-Name, mit drei Pflichtangaben: was es ist (Lieferform), für wen (Zielgruppe) und was es hervorbringt (nachprüfbares Ergebnis). Fehlt eine davon, ist die Beschreibung unvollständig.
+- Den Geltungsbereich angeben: Wenn ein Normen-, Vorlagen- oder Framework-Projekt für beliebige Technologie-Stacks gilt, ausdrücklich „universell" oder „stack-unabhängig" schreiben, damit Lesende die Passung beurteilen können, statt zu raten.
+- Zahlen müssen nachvollziehbar sein: Anzahl der Dokumente, Sprachen und Funktionen muss dem Repository entsprechen und aus Dateien oder Befehlen reproduzierbar sein; nicht implementierte Fähigkeiten dürfen nicht in der Beschreibung stehen — Geplantes gehört in die Roadmap des README.
 - Zusammengeführtes zweisprachiges Format: `Landessprache | Englisch`, zuerst die Landessprachfassung, dann ein halbbreiter senkrechter Strich (beidseitig je ein Leerzeichen), dann die englische Fassung. Beispiel für ein chinesisches Projekt:
 
 ```text
@@ -51,13 +53,25 @@
 - Länge: Landessprachfassung und englische Fassung je höchstens 120 Zeichen, zusammen höchstens 350 Zeichen (GitHub-Obergrenze).
 - Vorgehen bei Überschreitung der zweisprachigen Gesamtlänge: vorrangig die englische Fassung kürzen statt die Landessprachfassung – die Informationsdichte des Chinesischen ist höher, Kürzen des Chinesischen kostet mehr Information; beim Kürzen zuerst Attributwörter und redundante Bestimmungen streichen, dann synonyme Formulierungen zusammenführen und schließlich die vollständige Subjekt-Prädikat-Struktur beider Sprachfassungen erhalten.
 - Ohne Zeilenumbruch, ohne Markdown-Syntax und ohne Emoji; der Stil des Schlusszeichens ist in beiden Sprachen gleich (einheitlich mit oder einheitlich ohne Punkt).
+- Drei Stellen müssen übereinstimmen: der Block „Repository-Informationen" oben im README, das About-Feld des Repositorys und der Anfang jeder Sprachfassung. Eine Änderung zieht die übrigen nach; Prüfbefehl: `gh repo view --json description`.
 
 ### 5.2 Themen (topics)
 
 - Alle 20 ausfüllen (GitHub-Obergrenze), vollständige Abdeckung, keine Leerstellen.
 - Durchgehend Englisch, Chinesisch oder andere Sprachen sind unzulässig; durchgehend Kleinbuchstaben, verbunden mit `-`, ohne Leerzeichen und Sonderzeichen.
-- Die fünf Kategorien Sprache, Domäne, Form, Ökosystem und Szenario vollständig abdecken; zusätzlich können allgemeine Begriffe wie documentation, open-source ergänzt werden.
-- Bereits bei der Erstellung des Repositorys setzen, nicht leer lassen; nach Umbenennung oder Neupositionierung des Repositorys einmal erneut prüfen.
+- Jede der fünf Kategorien mindestens einmal abdecken, die Plätze nach der folgenden Tabelle verteilen und die Summe auf genau 20 bringen:
+
+| Kategorie | Kriterium | Beispiele |
+| --- | --- | --- |
+| Sprache | Hauptimplementierungssprache oder Dokumentformat | `python`, `markdown` |
+| Domäne | Fachgebiet des behandelten Problems | `documentation`, `compliance` |
+| Form | Form des Liefergegenstands | `specification`, `cli`, `templates` |
+| Ökosystem | Plattform, Protokoll oder Client, an den es anknüpft | `github`, `mcp`, `ai-agents` |
+| Szenario | Konkreter Anwendungsfall | `code-review`, `multilingual` |
+
+- Ein Begriff pro Bedeutung: `specification`, `standards`, `engineering-standards`, `best-practices` und `guidelines` bilden eine Gruppe — höchstens zwei davon wählen, damit keine Plätze durch Doppelungen verloren gehen.
+- Nur Technologien und Fähigkeiten nennen, die tatsächlich vorhanden sind: kein Topic für eine Sprache ohne Code, kein `ai-*` ohne KI-Anbindung, kein `cli` ohne Kommandozeilen-Einstieg.
+- Bereits bei der Erstellung setzen, nicht leer lassen; nach Umbenennung, Neupositionierung oder dem Hinzufügen einer Sprache bzw. Zugriffsart erneut prüfen. Prüfbefehl: `gh repo view --json repositoryTopics`; die Anzahl muss genau 20 betragen.
 
 ## Verwandte Dateien
 

@@ -1,12 +1,12 @@
 # Gitrule Specification Set
 
-[简体中文](./README.md) | [English](./README_EN.md) | [繁體中文](./locales/zh-TW/README.md) | [日本語](./locales/ja-JP/README.md) | [한국어](./locales/ko-KR/README.md) | [Français](./locales/fr-FR/README.md) | [Deutsch](./locales/de-DE/README.md) | [العربية](./locales/ar-SA/README.md)
+[简体中文](./README.md) | [English](./README_EN.md) | [繁體中文](./locales/zh-TW/README.md) | [日本語](./locales/ja-JP/README.md) | [한국어](./locales/ko-KR/README.md) | [Français](./locales/fr-FR/README.md) | [Deutsch](./locales/de-DE/README.md) | [العربية](./locales/ar-SA/README.md) | [हिन्दी](./locales/hi-IN/README.md)
 
 ![CI](https://github.com/ntars/Gitrule-skill/actions/workflows/ci.yml/badge.svg)
 ![Status](https://img.shields.io/badge/status-12%20of%2012%20languages%20delivered-brightgreen?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
-> A "how to finish a project" manual for engineering teams: from planning, requirements, architecture, development, testing and deployment to operations and iteration, 68 documents classified for on-demand reference, in 12 language editions.
+> A stack-agnostic engineering standards set: from planning, requirements, architecture, development, testing and deployment to operations and iteration, 68 documents classified for on-demand reference, in 12 language editions.
 
 > **This repository is the first implementation case of its own specification set**: this README and all documents under `locales/`, `cli/`, `mcp/`, `skill/`, and `expert/` are written according to this specification set and pass its structural checks (broken links, orphan files, index counts, and placeholder registration all report zero issues). The repository ships a [CI workflow](./.github/workflows/ci.yml) that runs these checks on every push and pull request, blocking merges when they fail.
 
@@ -18,8 +18,8 @@
 
 ## Repository Information
 
-- Repository description (`Simplified Chinese | English`): 一套覆盖项目全生命周期的通用规范模板：从立项、开发、文档、合规到发布运维与 AI 程序化调用 | A universal set of documentation templates covering the full project lifecycle, from planning and development to compliance, release, operations, and programmatic access.
-- Topics (20, English only): `ai-agents` `ai-coding` `best-practices` `code-standards` `compliance` `contribution` `developer-tools` `documentation` `engineering-standards` `github` `guidelines` `mcp` `mcp-server` `multilingual` `project-lifecycle` `project-management` `sdlc` `software-development` `specification` `standards`
+- Repository description (`Simplified Chinese | English`): 通用工程规范集：68 篇规范讲清「项目如何做完」，覆盖全生命周期，12 种语言，附 CLI、MCP 与 Skill 接入。 | Universal engineering standards: how to finish a project in 68 lifecycle specs, 12 languages, with CLI, MCP and Skill.
+- Topics (20, English only): `ai-agents` `ai-coding` `cli` `code-review` `compliance` `documentation` `engineering-standards` `github` `markdown` `mcp` `mcp-server` `multilingual` `open-source` `project-management` `python` `readme` `sdlc` `software-development` `specification` `templates`
 
 ## Key Features
 

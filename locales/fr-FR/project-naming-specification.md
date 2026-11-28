@@ -41,7 +41,9 @@
 
 ### 5.1 Description du dépôt (description)
 
-- De même origine que le nom du dépôt, selon la formule : `<ce qu'il fait> for <pour qui>`.
+- De même origine que le nom du dépôt, avec trois éléments obligatoires : ce que c'est (forme de livraison), pour qui (public visé) et ce que cela produit (un résultat vérifiable). Une description à laquelle il manque l'un des trois est incomplète.
+- Indiquer le périmètre d'application : si un projet de normes, de modèles ou de cadre s'applique à n'importe quelle pile technique, l'écrire explicitement (« universel » ou « indépendant de la pile »), afin que le lecteur juge de la pertinence au lieu de deviner.
+- Les chiffres doivent être reproductibles : nombre de documents, de langues et de fonctionnalités conformes au dépôt et reproductibles à partir des fichiers ou de commandes ; une capacité non implémentée ne doit pas figurer dans la description — les éléments planifiés vont dans la feuille de route du README.
 - Format bilingue fusionné : `langue nationale | anglais`, la version en langue nationale d'abord, puis une barre verticale demi-chasse (un espace de chaque côté), puis la version anglaise. Exemple pour un projet chinois :
 
 ```text
@@ -51,13 +53,25 @@
 - Longueur : la version en langue nationale et la version anglaise ne dépassent chacune pas 120 caractères, le total bilingue ne dépassant pas 350 caractères (limite GitHub).
 - Arbitrage en cas de dépassement du total bilingue : compresser en priorité la version anglaise plutôt que la version en langue nationale — la densité informationnelle du chinois étant plus élevée, compresser le chinois fait perdre davantage d'information ; lors de la compression, supprimer d'abord les épithètes et les déterminants redondants, puis fusionner les formulations synonymes, et enfin conserver la structure sujet-prédicat complète de chacune des deux versions linguistiques.
 - Sans saut de ligne, sans syntaxe Markdown ni Emoji ; le style de ponctuation finale est identique dans les deux langues (point final ajouté partout ou nulle part).
+- Trois emplacements doivent concorder : le bloc « Informations sur le dépôt » en tête du README, le champ About du dépôt et l'ouverture de chaque édition linguistique. Modifier l'un impose de mettre à jour les autres ; vérification : `gh repo view --json description`.
 
 ### 5.2 Sujets (topics)
 
 - Remplir les 20 (limite GitHub), couverture complète, sans laisser de place vide.
 - Tous en anglais ; l'usage du chinois ou de toute autre langue est interdit ; entièrement en minuscules, reliés par `-`, sans espace ni caractère spécial.
-- Couvrir intégralement les cinq catégories : langue, domaine, forme, écosystème, scénario ; des termes génériques comme documentation, open-source peuvent être ajoutés en complément.
-- À définir dès la création du dépôt, sans laisser vide ; à revérifier une fois après un renommage ou un repositionnement du dépôt.
+- Couvrir au moins une fois chacune des cinq catégories, répartir les places selon le tableau ci-dessous et porter le total à exactement 20 :
+
+| Catégorie | Critère | Exemples |
+| --- | --- | --- |
+| Langue | Langage d'implémentation principal ou format du document | `python`, `markdown` |
+| Domaine | Domaine du problème traité | `documentation`, `compliance` |
+| Forme | Forme du livrable | `specification`, `cli`, `templates` |
+| Écosystème | Plateforme, protocole ou client auquel il se rattache | `github`, `mcp`, `ai-agents` |
+| Scénario | Cas d'usage concret | `code-review`, `multilingual` |
+
+- Un seul terme par sens : `specification`, `standards`, `engineering-standards`, `best-practices` et `guidelines` forment un même groupe — en retenir deux au maximum, pour ne pas gaspiller de places en doublons.
+- Ne mentionner que les technologies et capacités réellement présentes : pas de sujet pour une langue sans code, pas de `ai-*` sans accès à l'IA, pas de `cli` sans point d'entrée en ligne de commande.
+- À définir dès la création du dépôt, sans laisser vide ; à revérifier après un renommage, un repositionnement ou l'ajout d'une langue ou d'un mode d'accès. Vérification : `gh repo view --json repositoryTopics` ; le nombre doit être exactement 20.
 
 ## Fichiers associés
 

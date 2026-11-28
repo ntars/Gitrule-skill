@@ -41,7 +41,9 @@
 
 ### 5.1 Descripción del repositorio (description)
 
-- Tiene el mismo origen que el nombre del repositorio; estructura: `<qué hace> for <para quién>`.
+- Tiene el mismo origen que el nombre del repositorio y reúne tres elementos: qué es (forma de entrega), para quién (público destinatario) y qué produce (un resultado verificable). Si falta uno, la descripción está incompleta.
+- Indica el ámbito de aplicación: si un proyecto de normas, plantillas o marcos sirve para cualquier pila tecnológica, dilo expresamente («universal» o «independiente de la pila»), para que el lector juzgue si le encaja en lugar de adivinarlo.
+- Las cifras deben ser reproducibles: el número de documentos, idiomas y funciones debe coincidir con el repositorio y poder reproducirse a partir de archivos o comandos; una capacidad no implementada no debe aparecer en la descripción: lo planificado va en la hoja de ruta del README.
 - Formato combinado bilingüe: `idioma nacional | inglés`, escribiendo primero la versión en el idioma nacional, seguida de una barra vertical de ancho medio (con un espacio a cada lado) y luego la versión en inglés. Ejemplo de un proyecto en chino:
 
 ```text
@@ -51,13 +53,25 @@
 - Longitud: el idioma nacional y el inglés no deben superar los 120 caracteres cada uno, y el total bilingüe no debe superar los 350 caracteres (límite de GitHub).
 - Criterio de selección cuando el total bilingüe excede el límite: se comprime prioritariamente la versión en inglés y no la versión en el idioma nacional, ya que el chino tiene mayor densidad de información y comprimir el chino supone una mayor pérdida de información; al comprimir, se eliminan primero los modificadores y las limitaciones repetidas, se combinan después las expresiones sinónimas y se conserva finalmente la estructura completa de sujeto y predicado de cada versión lingüística.
 - Sin saltos de línea, sintaxis Markdown ni Emoji; el estilo de puntuación final de ambos idiomas debe mantenerse coherente (con punto final en ambos o sin punto final en ambos).
+- Tres ubicaciones deben coincidir: el bloque «Información del repositorio» al inicio del README, el campo About del repositorio y la apertura de cada edición lingüística. Al cambiar una, actualiza las demás; comprobación: `gh repo view --json description`.
 
 ### 5.2 Temas (topics)
 
 - Completar los 20 (límite de GitHub), con cobertura completa y sin dejar espacios vacíos.
 - Todos en inglés; no deben usarse el chino ni otros idiomas; todo en minúsculas, unido con `-`, sin espacios ni caracteres especiales.
-- Cubrir de forma completa las cinco categorías: lenguaje, dominio, forma, ecosistema y escenario; además pueden añadirse términos genéricos como documentation u open-source.
-- Establecerlos en el momento de crear el repositorio, sin dejarlos vacíos; revisarlos una vez tras el cambio de nombre o el reposicionamiento del repositorio.
+- Cubrir al menos una vez cada una de las cinco categorías, repartir las plazas según la tabla siguiente y hacer que el total sea exactamente 20:
+
+| Categoría | Criterio | Ejemplos |
+| --- | --- | --- |
+| Lenguaje | Lenguaje de implementación principal o formato del documento | `python`, `markdown` |
+| Dominio | Campo al que pertenece el problema | `documentation`, `compliance` |
+| Forma | Forma del entregable | `specification`, `cli`, `templates` |
+| Ecosistema | Plataforma, protocolo o cliente al que se adhiere | `github`, `mcp`, `ai-agents` |
+| Escenario | Caso de uso concreto | `code-review`, `multilingual` |
+
+- Un solo término por significado: `specification`, `standards`, `engineering-standards`, `best-practices` y `guidelines` forman un mismo grupo: toma como máximo dos, para no gastar plazas en duplicados.
+- Etiqueta solo tecnologías y capacidades realmente presentes: sin tema para un lenguaje sin código, sin `ai-*` sin acceso a IA, sin `cli` sin punto de entrada de línea de comandos.
+- Establécelos al crear el repositorio y no los dejes vacíos; revísalos tras un cambio de nombre, un reposicionamiento o la adición de un idioma o modo de acceso. Comprobación: `gh repo view --json repositoryTopics`; el número debe ser exactamente 20.
 
 ## Archivos relacionados
 

@@ -41,7 +41,9 @@
 
 ### 5.1 Descrição do repositório (description)
 
-- Tem a mesma origem do nome do repositório; estrutura: `<o que faz> for <para quem>`.
+- Tem a mesma origem do nome do repositório e reúne três elementos: o que é (forma de entrega), para quem (público-alvo) e o que produz (um resultado verificável). Se faltar um deles, a descrição está incompleta.
+- Indique o escopo de aplicação: se um projeto de normas, modelos ou frameworks serve a qualquer pilha tecnológica, diga isso expressamente («universal» ou «independente da pilha»), para que o leitor julgue a adequação em vez de adivinhar.
+- Os números devem ser reproduzíveis: a contagem de documentos, idiomas e funcionalidades deve corresponder ao repositório e poder ser reproduzida a partir de arquivos ou comandos; capacidade não implementada não deve constar da descrição — o que está planejado fica no roteiro do README.
 - Formato combinado bilíngue: `idioma nacional | inglês`, escrevendo primeiro a versão no idioma nacional, seguida de uma barra vertical de largura normal (com um espaço de cada lado) e depois a versão em inglês. Exemplo de um projeto em chinês:
 
 ```text
@@ -51,13 +53,25 @@
 - Comprimento: o idioma nacional e o inglês não devem exceder 120 caracteres cada um, e o total bilíngue não deve exceder 350 caracteres (limite do GitHub).
 - Critério de escolha quando o total bilíngue excede o limite: comprime-se prioritariamente a versão em inglês, e não a versão no idioma nacional — o chinês tem maior densidade de informação, e comprimir o chinês perde mais informação; ao comprimir, eliminam-se primeiro os modificadores e as qualificações repetidas, combinam-se depois as expressões sinônimas e conserva-se por último a estrutura completa de sujeito e predicado de cada versão linguística.
 - Sem quebras de linha, sintaxe Markdown nem Emoji; o estilo de pontuação final dos dois idiomas deve ser mantido coerente (com ponto final em ambos ou sem ponto final em ambos).
+- Três locais devem coincidir: o bloco «Informações do repositório» no topo do README, o campo About do repositório e a abertura de cada edição linguística. Alterar um exige atualizar os demais; verificação: `gh repo view --json description`.
 
 ### 5.2 Tópicos (topics)
 
 - Preencher os 20 (limite do GitHub), com cobertura completa e sem deixar posições vazias.
 - Todos em inglês; não devem ser usados o chinês nem outros idiomas; tudo em minúsculas, unido com `-`, sem espaços nem caracteres especiais.
-- Cobrir integralmente as cinco categorias: linguagem, domínio, forma, ecossistema e cenário; além disso, podem ser acrescentados termos genéricos como documentation e open-source.
-- Definir no momento da criação do repositório, sem deixar vazios; revisar uma vez após a mudança de nome ou o reposicionamento do repositório.
+- Cobrir ao menos uma vez cada uma das cinco categorias, distribuir as vagas conforme a tabela abaixo e fazer o total exatamente 20:
+
+| Categoria | Critério | Exemplos |
+| --- | --- | --- |
+| Linguagem | Linguagem de implementação principal ou formato do documento | `python`, `markdown` |
+| Domínio | Área do problema tratado | `documentation`, `compliance` |
+| Forma | Forma da entrega | `specification`, `cli`, `templates` |
+| Ecossistema | Plataforma, protocolo ou cliente ao qual se vincula | `github`, `mcp`, `ai-agents` |
+| Cenário | Caso de uso concreto | `code-review`, `multilingual` |
+
+- Um único termo por significado: `specification`, `standards`, `engineering-standards`, `best-practices` e `guidelines` formam um mesmo grupo — use no máximo dois, para não desperdiçar vagas com repetições.
+- Marque apenas tecnologias e capacidades realmente presentes: sem tópico para linguagem sem código, sem `ai-*` sem integração de IA, sem `cli` sem ponto de entrada de linha de comando.
+- Definir no momento da criação do repositório, sem deixar vazios; revisar após renomeação, reposicionamento ou acréscimo de idioma ou forma de acesso. Verificação: `gh repo view --json repositoryTopics`; o número deve ser exatamente 20.
 
 ## Arquivos relacionados
 
