@@ -6,9 +6,9 @@
 ![状态](https://img.shields.io/badge/status-12%20of%2012%20语言已交付-brightgreen?style=flat-square)
 ![许可证](https://img.shields.io/badge/许可证-MIT-blue?style=flat-square)
 
-> 一套覆盖项目全生命周期的通用规范模板：从立项、开发、文档、合规到发布运维与 AI 程序化调用。全仓库采用 MIT 许可证，可自由使用、修改与再发布。
+> 一套面向工程团队的「项目如何做完」说明书：从立项、需求、架构、开发、测试、部署到运维迭代，68 篇规范分门别类、按需查阅，另有 12 种语言版本。
 
-> **本仓库即本规范集的首个实现案例**：本 README 与 `locales/`、`cli/`、`mcp/`、`skill/`、`expert/` 下的全部文档均按本规范集编写，并通过其结构校验（断链、孤岛、索引计数、占位符登记均为 0 问题）。仓库自带 [CI 工作流](./.github/workflows/ci.yml)，每次推送与 PR 自动跑一遍该校验，失败即阻断合入。
+> **本仓库即本规范集的首个实现案例**：本 README 与 `locales/`、`cli/`、`mcp/`、`skill/`、`expert/` 下的全部文档均按本规范集编写，并通过其结构校验（死链、孤立文件、目录计数、占位符均为 0 问题）。仓库自带 [CI 工作流](./.github/workflows/ci.yml)，每次推送与 PR 自动跑一遍该校验，失败即阻断合入。
 
 ## 用途
 
@@ -18,8 +18,8 @@
 
 ## 仓库信息
 
-- 仓库描述（`简体中文 | English`）：覆盖项目全生命周期的通用规范模板：68 篇规范、12 种语言，附 CLI / MCP / Skill 接入 | A universal project-lifecycle documentation standard: 68 specs in 12 languages with CLI, MCP and Skill access.
-- 话题标签（20 个，仅英文）：`documentation`、`templates`、`markdown`、`github`、`guidelines`、`open-source`、`developer-tools`、`readme`、`specification`、`standards`、`best-practices`、`multilingual`、`software-development`、`project-management`、`code-review`、`changelog`、`versioning`、`compliance`、`contribution`、`ai-agents`
+- 仓库描述（`简体中文 | English`）：一套面向工程团队的「项目如何做完」说明书：从立项、需求、架构、开发、测试、部署到运维迭代，68 篇规范分门别类、按需查阅，另有 12 种语言版本。 | A "how to finish a project" manual for engineering teams: 68 documents covering the full project lifecycle, classified for on-demand reference, in 12 language editions.
+- 话题标签（20 个，仅英文）： `ai-agents`、`ai-coding`、`best-practices`、`code-standards`、`compliance`、`contribution`、`developer-tools`、`documentation`、`engineering-standards`、`github`、`guidelines`、`mcp`、`mcp-server`、`multilingual`、`project-lifecycle`、`project-management`、`sdlc`、`software-development`、`specification`、`standards`
 
 ## 核心特性
 
