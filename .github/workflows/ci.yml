@@ -76,6 +76,10 @@ jobs:
         with:
           python-version: "3.13"
 
+      # 零依赖单元测试：工具声明的四个 hints 与七个工具的真实调用。
+      - name: MCP 单元测试
+        run: python -m unittest discover -s mcp -p 'test_*.py' -v
+
       # 逐行 JSON-RPC：正常调用、非对象消息、未知方法、路径穿越。
       - name: 异常路径不应崩溃
         run: |

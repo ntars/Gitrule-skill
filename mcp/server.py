@@ -59,6 +59,12 @@ def tools():
             "name": "gitrule_check",
             "title": "检查文档规范",
             "description": "检查断链、孤岛、职责句、占位符、代码围栏与索引计数，返回结构化问题列表。",
+            "annotations": {
+                "readOnlyHint": True,
+                "destructiveHint": False,
+                "idempotentHint": True,
+                "openWorldHint": False,
+            },
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -71,6 +77,12 @@ def tools():
             "name": "gitrule_optimize",
             "title": "安全优化文档",
             "description": "默认只报告可安全修复项；fix 为 true 时补齐裸代码块语言标识，backup 可生成备份。",
+            "annotations": {
+                "readOnlyHint": False,
+                "destructiveHint": True,
+                "idempotentHint": True,
+                "openWorldHint": False,
+            },
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -85,6 +97,12 @@ def tools():
             "name": "gitrule_list_specs",
             "title": "列出规范文件",
             "description": "列出指定语言目录内的全部规范文件名。",
+            "annotations": {
+                "readOnlyHint": True,
+                "destructiveHint": False,
+                "idempotentHint": True,
+                "openWorldHint": False,
+            },
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -97,6 +115,12 @@ def tools():
             "name": "gitrule_get_spec",
             "title": "读取规范全文",
             "description": "按语言码和文件名读取单篇规范全文；只允许读语种目录下的 .md 文件。",
+            "annotations": {
+                "readOnlyHint": True,
+                "destructiveHint": False,
+                "idempotentHint": True,
+                "openWorldHint": False,
+            },
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -111,6 +135,12 @@ def tools():
             "name": "gitrule_language_status",
             "title": "查看语言适配状态",
             "description": "从根 README 语言表读取每种语言的完成状态。",
+            "annotations": {
+                "readOnlyHint": True,
+                "destructiveHint": False,
+                "idempotentHint": True,
+                "openWorldHint": False,
+            },
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -122,6 +152,12 @@ def tools():
             "name": "gitrule_xcheck",
             "title": "跨语种结构校验",
             "description": "以某一语种为基准，比对其他语种的标题、围栏、链接、列表、表格行列与占位符是否一致，返回结构化差异列表。",
+            "annotations": {
+                "readOnlyHint": True,
+                "destructiveHint": False,
+                "idempotentHint": True,
+                "openWorldHint": False,
+            },
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -135,6 +171,12 @@ def tools():
             "name": "gitrule_termcheck",
             "title": "术语矩阵校验",
             "description": "校验术语表的译名矩阵与各语种正文用词是否自洽：矩阵登记的译名是否真在正文出现，变格语言的词干是否匹配。",
+            "annotations": {
+                "readOnlyHint": True,
+                "destructiveHint": False,
+                "idempotentHint": True,
+                "openWorldHint": False,
+            },
             "inputSchema": {
                 "type": "object",
                 "properties": {
