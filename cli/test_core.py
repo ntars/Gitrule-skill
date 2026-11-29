@@ -12,7 +12,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from parsing import strip_code, analyze_fences, local_md_links  # noqa: E402
+from parsing import (  # noqa: E402
+    analyze_fences,
+    has_related,
+    local_md_links,
+    strip_code,
+)
 
 
 class TestStripCode(unittest.TestCase):
@@ -119,6 +124,55 @@ class TestLocalMdLinks(unittest.TestCase):
         """多个链接全部提取。"""
         text = "[规范 1](./locales/zh-CN/check.md) 和 [规范 2](./locales/en-US/xcheck.md)"
         self.assertEqual(len(local_md_links(text)), 2)
+
+
+class TestHasRelated(unittest.TestCase):
+    """测试 has_related() 的语种无关判定。
+
+    背景：旧实现只匹配「相关文件」与大小写敏感的「Related files」，
+    使 en-US 的 `## Related Files` 与其余 10 种语言全部误报，
+    全仓 759 个 false positive，CI 长期为红。
+    """
+
+    def test_chinese_literal(self):
+        """中文「相关文件」字面量直接命中（向后兼容）。"""
+        self.assertTrue(has_related("## 相关文件\n\n- [甲](./a.md)"))
+
+    def test_english_title_case(self):
+        """`## Related Files` 首字母大写也必须命中。"""
+        text = "## Related Files\n\n- [A](./a.md)"
+        self.assertTrue(has_related(text))
+
+    def test_other_locale_titles(self):
+        """其余语种的标题靠「末节含本地链接」命中。"""
+        for title in (
+            "## 相關檔案",
+            "## 関連ファイル",
+            "## 관련 파일",
+            "## Fichiers associés",
+            "## Verwandte Dateien",
+            "## Archivos relacionados",
+            "## Arquivos relacionados",
+            "## Связанные файлы",
+            "## ملفات ذات صلة",
+            "## संबंधित फ़ाइलें",
+        ):
+            with self.subTest(title=title):
+                self.assertTrue(has_related(f"{title}\n\n- [X](./x.md)"))
+
+    def test_title_stem_without_links(self):
+        """末节标题命中词根、但尚未填链接时也算通过（草稿场景）。"""
+        self.assertTrue(has_related("正文\n\n## 関連ファイル\n\n待补。"))
+
+    def test_missing_related_section(self):
+        """末节既不是相关文件、也没有本地链接时判为缺失。"""
+        text = "## 变更内容\n\n- 修改了 A\n\n## 影响范围\n\n- B"
+        self.assertFalse(has_related(text))
+
+    def test_links_elsewhere_do_not_count(self):
+        """正文别处有本地链接，但末节不是相关文件，仍应判缺失。"""
+        text = "见 [甲](./a.md)。\n\n## 影响范围\n\n- B"
+        self.assertFalse(has_related(text))
 
 
 if __name__ == "__main__":

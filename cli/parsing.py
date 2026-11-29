@@ -119,8 +119,47 @@ def has_purpose(text):
 
 
 def has_related(text):
-    """判断文件是否包含"相关文件"部分：不依赖具体语种。"""
-    return "相关文件" in text or "Related files" in text
+    """判断文件是否包含"相关文件"部分：不依赖具体语种。
+
+    历史实现只匹配「相关文件」与大小写敏感的「Related files」两个字面量，
+    导致其余 11 种语言的标题（`Related Files`、`相關檔案`、`関連ファイル`、
+    `관련 파일`、`Fichiers associés`、`Verwandte Dateien` …）全部误报为缺失。
+
+    现改为结构判定，与语种无关：
+      1. 文档最后一个二级标题之后，至少含一条本地 .md 链接；
+      2. 或末节标题里出现任一语种的「文件 / 文档」词根（兜底，覆盖末节
+         只有外链或暂未填链接的草稿）；
+      3. 或命中两个遗留字面量（完全向后兼容）。
+    """
+    if "相关文件" in text or "Related files" in text:
+        return True
+
+    headings = list(re.finditer(r"(?m)^##\s+(.+?)\s*$", text))
+    if not headings:
+        return False
+
+    last = headings[-1]
+    tail = text[last.end():]
+    if local_md_links(tail):
+        return True
+
+    # 12 种语言里「文件 / 文档」的词根，用于末节尚无链接时兜底。
+    stems = (
+        "文件", "檔案", "文档", "文檔",          # zh
+        "file", "document", "specification",     # en
+        "ファイル", "ドキュメント",              # ja
+        "파일", "문서",                          # ko
+        "fichier", "document",                   # fr
+        "datei", "dokument",                     # de
+        "archivo", "documento",                  # es
+        "arquivo", "documento",                  # pt
+        "файл", "документ",                      # ru
+        "ملف", "مستند",                          # ar
+        "फ़ाइल", "फाइल", "दस्तावेज़", "दस्तावेज",  # hi
+    )
+    title = last.group(1).casefold()
+    return any(stem.casefold() in title for stem in stems)
+
 
 
 def index_links(directory):
