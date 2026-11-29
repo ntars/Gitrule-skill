@@ -13,9 +13,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cli"))
 import gitrule  # noqa: E402
 
-PROTOCOL_VERSION = "2026-07-28"
-SUPPORTED_VERSIONS = ["2026-07-28", "2024-11-05"]
-SERVER_INFO = {"name": "gitrule-mcp", "version": "1.1.0"}
+# P2-#19: 版本号从 config.py 导入，与 CLI 共享同一来源。
+from config import (  # noqa: E401
+    PROTOCOL_VERSION,
+    SUPPORTED_PROTOCOL_VERSIONS as SUPPORTED_VERSIONS,
+    VERSION as SERVER_VERSION,
+)
+
+SERVER_INFO = {"name": "gitrule-mcp", "version": SERVER_VERSION}
 
 # JSON-RPC 2.0 标准错误码
 PARSE_ERROR = -32700
@@ -319,7 +324,7 @@ def handle(message):
             "result": {
                 "supportedVersions": SUPPORTED_VERSIONS,
                 "capabilities": {"tools": {"listChanged": False}},
-                "_meta": {"io.modelcontextprotocol/serverInfo": SERVER_INFO},
+                "serverInfo": SERVER_INFO,
             },
         })
         return

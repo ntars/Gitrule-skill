@@ -73,3 +73,86 @@ python3 ../cli/gitrule.py status --path <仓库根目录>
 - `references/optimization-rules.md`：问题类型、判定依据与人工修正规则。
 - `../cli/gitrule.py`：零依赖命令行实现。
 - `../mcp/server.py`：MCP stdio 服务器，暴露同名工具。
+
+## JSON 输出格式
+
+所有命令加 `--json` 时输出结构化 JSON，字段语义与 CLI 文本一致。
+
+### check --json
+
+```jsonc
+{
+  "kind": "check",
+  "languages": ["zh-CN"],
+  "issueCount": 3,
+  "issues": [
+    {
+      "file": "locales/zh-CN/check.md",
+      "type": "broken-link",
+      "detail": "[查看规范](./locales/zh-CN/xcheck.md) → 文件不存在"
+    }
+  ]
+}
+```
+
+### optimize --json（预览模式）
+
+```jsonc
+{
+  "kind": "optimize",
+  "lang": "zh-CN",
+  "fixed": 0,
+  "changes": [
+    {
+      "file": "locales/zh-CN/check.md",
+      "type": "bare-code-fence",
+      "action": "add-language-tag",
+      "old": "```",
+      "new": "```text"
+    }
+  ]
+}
+```
+
+### optimize --json --fix（执行模式）
+
+与预览相同，但 `fixed` 字段反映实际修复数。备份文件以 `.bak` 后缀追加在原文件旁。
+
+### xcheck --json
+
+```jsonc
+{
+  "kind": "xcheck",
+  "reference": "zh-CN",
+  "lang": "en-US",
+  "issues": [
+    {
+      "file": "locales/en-US/check.md",
+      "axis": "headings",
+      "detail": "参考语种有 H2 第 3 项，目标语种缺失"
+    }
+  ]
+}
+```
+
+### termcheck --json
+
+```jsonc
+{
+  "kind": "termcheck",
+  "lang": "ja-JP",
+  "issues": [
+    {
+      "file": "locales/ja-JP/termcheck.md",
+      "type": "term-not-in-corpus",
+      "detail": "术语矩阵包含 '断链'，正文未出现"
+    }
+  ]
+}
+```
+
+### list / spec / status --json
+
+- `list`: `{"kind": "list", "specs": ["硬规则.md", "检查规范.md"]}`
+- `spec`: `{"kind": "spec", "content": "全文内容"}`
+- `status`: `{"kind": "status", "languages": [{"lang": "zh-CN", "progress": 1.0}]}`

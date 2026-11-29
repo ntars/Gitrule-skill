@@ -148,6 +148,23 @@ class OptimizeBehaviorTest(unittest.TestCase):
             self.assertEqual(second["fixed"], 0)
             self.assertEqual(doc.read_text(encoding="utf-8"), after)
 
+    def test_fix_with_backup_creates_bak(self):
+        """P3-#9: optimize --fix --backup 应创建 .bak 备份文件。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "locales" / "zh-CN"
+            directory.mkdir(parents=True)
+            doc = directory / "demo.md"
+            original_text = "```\ncode\n```\n"
+            doc.write_text(original_text, encoding="utf-8")
+
+            arguments = {"path": tmp, "lang": "zh-CN", "fix": True, "backup": True}
+            result = call_json("gitrule_optimize", arguments)
+
+            self.assertEqual(result["fixed"], 1)
+            bak_path = Path(str(doc) + ".bak")
+            self.assertTrue(bak_path.exists(), f".bak 文件 {bak_path} 应存在")
+            self.assertEqual(bak_path.read_text(encoding="utf-8"), original_text)
+
 
 if __name__ == "__main__":
     unittest.main()
