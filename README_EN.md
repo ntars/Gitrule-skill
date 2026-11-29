@@ -3,6 +3,7 @@
 [简体中文](./README.md) | [English](./README_EN.md) | [繁體中文](./locales/zh-TW/README.md) | [日本語](./locales/ja-JP/README.md) | [한국어](./locales/ko-KR/README.md) | [Français](./locales/fr-FR/README.md) | [Deutsch](./locales/de-DE/README.md) | [العربية](./locales/ar-SA/README.md) | [हिन्दी](./locales/hi-IN/README.md)
 
 ![CI](https://github.com/ntars/Gitrule-skill/actions/workflows/ci.yml/badge.svg)
+[![M8ven Score](https://m8ven.ai/badge/mcp/ntars-gitrule-skill-xqxnha?v=2b3a6a0f420a65429a057357f4710d4f)](https://m8ven.ai/mcp/ntars-gitrule-skill-xqxnha?s=readme)
 ![Status](https://img.shields.io/badge/status-12%20of%2012%20languages%20delivered-brightgreen?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
