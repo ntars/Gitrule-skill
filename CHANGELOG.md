@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` at the repository root — previously the README's chapter 18 only pointed at the templates under `locales/`, so the set had no self-compliant instance of its own three community files
 - Core parsing unit tests (`cli/test_core.py`) covering `strip_code()`, `analyze_fences()`, and `local_md_links()` (P1-#2)
 - CI Python version matrix: 3.8, 3.10, 3.12, 3.13 (P3-#16)
 

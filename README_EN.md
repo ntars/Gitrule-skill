@@ -939,9 +939,15 @@ python3 -m unittest discover -s mcp -p 'test_*.py' -v
 | Every file has a trailing "Related Files" section | `check` |
 | RTL languages follow the typesetting guide | Manual, see [`references/rtl-devanagari-guide.md`](./references/rtl-devanagari-guide.md) |
 
-### 18.4 Code of conduct
+### 18.4 Code of conduct and submission entry points
 
 Follow the [code of conduct specification](./locales/en-US/code-of-conduct-specification.md). Technical argument may be sharp; personal attacks are not.
+
+| File | Purpose |
+|---|---|
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to take part, branch model, commit format, the six gate commands and a PR self-check list |
+| [`SECURITY.md`](./SECURITY.md) | Supported versions, private reporting entry, and an **attack-surface definition** (what counts as a security issue and what does not) |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Our pledge, expected behaviour, four enforcement levels and a reporting channel |
 
 ---
 
@@ -1017,6 +1023,9 @@ Per section 2 of this repository's [`notice-specification.md`](./locales/en-US/n
 - Specification selection guide (read first to scope the set): [`locales/en-US/specification-selection-guide.md`](./locales/en-US/specification-selection-guide.md)
 - Lifecycle mapping table (locate specifications by stage): [`locales/en-US/lifecycle-mapping-table.md`](./locales/en-US/lifecycle-mapping-table.md)
 - README 20-section standard template: [`locales/en-US/readme-standard-template.md`](./locales/en-US/readme-standard-template.md)
+- Contributing (branches, commits, six gates, PR self-check): [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- Private vulnerability reporting and attack-surface definition: [`SECURITY.md`](./SECURITY.md)
+- Community code of conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
 - Changelog: [`CHANGELOG.md`](./CHANGELOG.md)
 - Third-party and asset statement: [`NOTICE`](./NOTICE)
 - RTL and Devanagari typesetting guide: [`references/rtl-devanagari-guide.md`](./references/rtl-devanagari-guide.md)

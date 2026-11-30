@@ -938,9 +938,15 @@ python3 -m unittest discover -s mcp -p 'test_*.py' -v
 | 每篇有「相关文件」末节 | `check` |
 | RTL 语言遵守排版指南 | 人工，参考 [`references/rtl-devanagari-guide.md`](./references/rtl-devanagari-guide.md) |
 
-### 18.4 行为准则
+### 18.4 行为准则与投稿入口
 
 遵循 [`行为准则规范`](./locales/zh-CN/行为准则规范.md)。技术争论可以尖锐，人身攻击不行。
+
+| 文件 | 作用 |
+|---|---|
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | 参与方式、分支模型、提交格式、六条门禁命令与 PR 自查表 |
+| [`SECURITY.md`](./SECURITY.md) | 支持版本、私有上报入口、**攻击面界定**（哪些属于、哪些不属于安全问题） |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | 承诺、期望行为、四级处置与举报渠道 |
 
 ---
 
@@ -1016,6 +1022,9 @@ Copyright © 2026 ntars. Licensed under MIT.
 - 规范选用指南（先读这篇定裁剪范围）：[`locales/zh-CN/规范选用指南.md`](./locales/zh-CN/规范选用指南.md)
 - 生命周期映射表（按阶段定位规范）：[`locales/zh-CN/生命周期映射表.md`](./locales/zh-CN/生命周期映射表.md)
 - README 20 章标准模板：[`locales/zh-CN/README标准模板.md`](./locales/zh-CN/README标准模板.md)
+- 参与贡献（分支、提交、六条门禁、PR 自查）：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- 安全漏洞私有上报与攻击面界定：[`SECURITY.md`](./SECURITY.md)
+- 社区行为准则：[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
 - 第三方与素材声明：[`NOTICE`](./NOTICE)
 - RTL 与天城文排版指南：[`references/rtl-devanagari-guide.md`](./references/rtl-devanagari-guide.md)
