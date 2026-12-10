@@ -18,14 +18,14 @@
 
 > This roadmap is a plan, not a delivery commitment. Target versions and quarters are estimates only and may be adjusted as priorities change.
 
-Version: {{v1.0}} | Updater: {{姓名}} | Last reviewed: {{YYYY-MM-DD}}
+Version: {{1.0}} | Updater: {{姓名}} | Last reviewed: {{YYYY-MM-DD}}
 
 ## Now / Next / Later
 
 | Phase | Planned Item | Status | Target Version | Related Requirement | Dependency | Acceptance Criteria | Changelog |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Now | {{能力描述}} | In progress | {{v1.0}} | {{REQ-001}} | {{无}} | {{可验证条件}} | — |
-| Next | {{能力描述}} | Planned | {{v1.1 ~ v1.2}} | {{REQ-008}} | {{计划项 A}} | {{可验证条件}} | — |
+| Now | {{能力描述}} | In progress | {{1.0}} | {{REQ-001}} | {{无}} | {{可验证条件}} | — |
+| Next | {{能力描述}} | Planned | {{1.1 ~ 1.2}} | {{REQ-008}} | {{计划项 A}} | {{可验证条件}} | — |
 | Later | {{能力描述}} | Planned | {{待定}} | {{REQ-015}} | {{外部依赖}} | {{可验证条件}} | — |
 | Cancelled | {{能力描述}} | Cancelled | — | {{REQ-020}} | — | — | — |
 
@@ -46,7 +46,7 @@ Status: Planned / In progress / Completed / Cancelled
 ### {{计划项名称}}
 
 - Status: {{规划中 / 进行中 / 已完成 / 已取消}}
-- Target Version: {{vX.Y / 季度 / 待定}}
+- Target Version: {{X.Y / 季度 / 待定}}
 - Related Requirement: {{REQ-NNN}}
 - Source: {{立项书 / 迭代回顾 A-NN / 用户反馈}}
 - Dependency: {{前置计划项或外部依赖；无则写「无」}}
@@ -60,7 +60,7 @@ Status: Planned / In progress / Completed / Cancelled
 | --- | --- | --- | --- | --- |
 | Planned Item | Yes | Noun phrase | Describes the capability to be delivered, not a task action | `TOML configuration support` |
 | Status | Yes | Enumeration | Planned / In progress / Completed / Cancelled | `In progress` |
-| Target Version | Yes | Version / Quarter / TBD | Specific dates are prohibited | `v1.1 ~ v1.2` |
+| Target Version | Yes | Version / Quarter / TBD | Specific dates are prohibited | `1.1 ~ 1.2` |
 | Related Requirement | Yes | `REQ-NNN` | Consistent with the project initiation number | `REQ-008` |
 | Source | Yes | Text | Project initiation, iteration retrospective, or user feedback | `Iteration retrospective A-01` |
 | Dependency | Yes | Text | Write "None" if none; must not be left blank | `Depends on planned item A` |
@@ -82,7 +82,7 @@ Common mistakes:
 
 | Incorrect Wording | Problem | Correction |
 | --- | --- | --- |
-| "Release in December 2026" | Constitutes a commitment | Change to `v1.2` or `Q4` |
+| "Release in December 2026" | Constitutes a commitment | Change to `1.2` or `Q4` |
 | Completed item with no changelog link | Inconsistent information between two places | Add the log anchor |
 | Deleting the row directly for a cancelled item | History is not traceable | Retain the row and state the reason |
 | Planned item written as "optimize performance" | No acceptance criteria | Add threshold metrics |
@@ -95,12 +95,12 @@ Common mistakes:
 
 > This roadmap is a plan, not a delivery commitment.
 
-Version: v1.0 | Updater: 李四 | Last reviewed: 2026-11-20
+Version: 1.0 | Updater: 李四 | Last reviewed: 2026-11-20
 
 | Phase | Planned Item | Status | Target Version | Related Requirement | Dependency | Acceptance Criteria | Changelog |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Now | Core rule set | Completed | v1.0.0 | REQ-001~007 | None | Detection rate ≥95% on 50 samples | [1.0.0] |
-| Next | Editor plugin integration | Planned | v1.1 | REQ-003 | Core rule set stable | Callable from mainstream editors | — |
+| Now | Core rule set | Completed | 1.0.0 | REQ-001~007 | None | Detection rate ≥95% on 50 samples | [1.0.0] |
+| Next | Editor plugin integration | Planned | 1.1 | REQ-003 | Core rule set stable | Callable from mainstream editors | — |
 | Later | Custom rule DSL | Planned | TBD | REQ-018 | Plugin API stable | Users can add rules without changing source | — |
 | Cancelled | Cloud rule sync | Cancelled | — | REQ-020 | — | — | — |
 

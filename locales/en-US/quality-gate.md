@@ -120,7 +120,7 @@ Common mistakes:
 ## 6. Complete Example
 
 ```markdown
-# Gate Verdict: markdown-lint-cli v1.0.0
+# Gate Verdict: markdown-lint-cli 1.0.0
 
 Verdict date: 2026-11-20 ｜ Verifier: Wang Wu ｜ Repository: example/markdown-lint-cli
 

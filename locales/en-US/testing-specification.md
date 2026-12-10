@@ -24,7 +24,7 @@
 ```markdown
 # Test Plan: {{项目名称}} {{版本号}}
 
-Version: {{v1.0}} ｜ Corresponding requirement scope: {{REQ-001 ~ REQ-020}} ｜ Owner: {{姓名}}
+Version: {{1.0}} ｜ Corresponding requirement scope: {{REQ-001 ~ REQ-020}} ｜ Owner: {{姓名}}
 
 ## Test Scope
 - Included: {{模块 / 需求编号列表}}
@@ -128,13 +128,13 @@ Common mistakes:
 ## 7. Complete Example
 
 ```markdown
-# Test Plan: markdown-lint-cli v1.0
+# Test Plan: markdown-lint-cli 1.0
 
-Version: v1.0 ｜ Corresponding requirement scope: REQ-001 ~ REQ-014 ｜ Owner: Wang Wu
+Version: 1.0 ｜ Corresponding requirement scope: REQ-001 ~ REQ-014 ｜ Owner: Wang Wu
 
 ## Test Scope
 - Included: Rule engine, CLI argument parsing, report output (REQ-001 ~ REQ-014)
-- Excluded: Editor plugin integration (deferred to v1.1, no corresponding requirement)
+- Excluded: Editor plugin integration (deferred to 1.1, no corresponding requirement)
 - Related project success criteria: G1, G2
 
 ## Layering Strategy

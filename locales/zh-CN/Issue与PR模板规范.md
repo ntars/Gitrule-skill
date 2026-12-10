@@ -132,7 +132,7 @@ body:
     id: version
     attributes:
       label: 项目版本
-      placeholder: v1.0.0
+      placeholder: 1.0.0
     validations:
       required: true
   - type: dropdown
@@ -269,13 +269,13 @@ YAML 表单的 `name`、`description`、`title`、`labels` 为模板元数据，
 
 ## 复现步骤
 
-1. 检出 v1.0.0 标签
+1. 检出 1.0.0 标签
 2. 执行 `npm ci`
 3. 执行 `npm run build`，观察到退出码 1
 
 ## 项目版本
 
-v1.0.0
+1.0.0
 
 ## 操作系统
 

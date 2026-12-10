@@ -1,24 +1,49 @@
 # Version Management Specification
 
-> What this file solves: Defines semantic versioning rules, version decision records, increment basis, and linkage relationships, ensuring version numbers can express the nature of changes, be parsed by tools, and be consistent with release artifacts.
+> What this file solves: Defines where version numbers start, their format, increment basis, and linkage, ensuring the version number consists only of digits, is tool-parseable, and stays consistent with release artifacts.
 
 ## 1. Specification Clauses
 
-1. Version numbers follow semantic versioning: `MAJOR.MINOR.PATCH`.
-2. Version numbers do not use years, dates, or build serial numbers as the semantic subject; released version numbers must not be reused.
-3. Breaking changes must be handled centrally when the major version is upgraded, with a migration method provided.
-4. The version number is consistent with the tag, whose format is `vMAJOR.MINOR.PATCH` (see [Push and Release Specification](./push-and-release-specification.md)).
-5. Pre-release versions use the suffixes `-alpha`, `-beta`, `-rc`, and must be validated before the stable release.
+1. Version numbers use three numeric positions: `MAJOR.MINOR.PATCH`.
+2. **The starting point is always `1.0.0`**: the first publishable version is `1.0.0`, never `0.0.1` or `0.1.0`.
+3. **Release (正式版) version numbers allow only decimal digits and dots**: no letters, no years or dates, no build serial numbers.
+4. Released version numbers must never be reused.
+5. Breaking changes must be handled centrally in a major version bump, with a migration path provided.
+6. The version number and the tag are identical, and **the tag is written as plain digits**: `1.0.0`, without a `v` prefix (see [Push and Release Specification](./push-and-release-specification.md)).
+7. Wherever a release version number appears (`VERSION` / `package.json` / `pubspec.yaml` / badges / installer metadata / Release title), write plain digits, never `v1.0.0`.
 
 ## 2. Version Number Format and Increment Basis
 
-| Position | Increment Condition | Triggering Commit Type | Example |
-| --- | --- | --- | --- |
-| MAJOR | Incompatible breaking changes | `feat!:` / `fix!:` / `BREAKING CHANGE:` | `1.9.2 → 2.0.0` |
-| MINOR | Backward-compatible new features | `feat` | `1.2.3 → 1.3.0` |
-| PATCH | Backward-compatible bug fixes | `fix` | `1.2.3 → 1.2.4` |
+This is standard semantic versioning (SemVer), the industry convention for the three positions:
 
-Pre-release format: `vMAJOR.MINOR.PATCH-alpha.N` / `-beta.N` / `-rc.N`, with the number increasing from 1; the suffix is removed when the stable version is released.
+| Position | Meaning (plain language) | Increment Condition | Triggering Commit Type | Example |
+| --- | --- | --- | --- | --- |
+| MAJOR (first) | Major release — old code may break | Incompatible / breaking changes | `feat!:` / `fix!:` / `BREAKING CHANGE:` | `1.9.2 → 2.0.0` |
+| MINOR (second) | Medium release — new features, old code still works | Backward-compatible new features | `feat` | `1.2.3 → 1.3.0` |
+| PATCH (third) | Small release — fixes only | Backward-compatible bug fixes | `fix` | `1.2.3 → 1.2.4` |
+
+Rules that follow from the table:
+
+- Bumping a higher position **resets the lower ones to zero**: `1.9.2 → 2.0.0` (not `2.0.2`), `1.2.3 → 1.3.0` (not `1.3.3`).
+- Only one position increases per release; when both `feat` and a breaking change are present, take the highest position and fold the rest into that release.
+- Documentation-only, CI-only, or refactor-only changes with no user-visible effect need no version bump; publish them together with the next functional release.
+
+**Release and pre-release are two separate channels**:
+
+| Channel | Version shape | Tag | Purpose |
+| --- | --- | --- | --- |
+| Release | `MAJOR.MINOR.PATCH`, digits only, e.g. `1.4.0` | `1.4.0` | External delivery, archiving, production deployment |
+| Pre-release | `MAJOR.MINOR.PATCH-<label>.N`, e.g. `1.4.0-beta.1`, `1.4.0-rc.1` | `1.4.0-beta.1` | Internal test, public beta, release candidate — for designated testers only |
+
+Pre-release channel rules:
+
+- Labels follow the three industry tiers: `-alpha.N` (internal / closed testing) → `-beta.N` (public beta / external trial) → `-rc.N` (release candidate, feature-frozen, blocking defects only); the sequence number starts at `1`.
+- A pre-release version must **not** become the long-term source of truth for the release version field; the source of truth only moves to `1.4.0` when the release ships.
+- **A release always drops the suffix**: `1.4.0-rc.3`, once validated, ships as `1.4.0` — never deliver `-rc.3` as the released version, and never leave letters in a release artifact.
+- Pre-releases do not enter the main version sequence of `CHANGELOG.md`; if a record is needed, use a dedicated "Pre-release" section or GitHub's `prerelease` flag.
+- A release of `MAJOR.MINOR.PATCH` may only ship after its pre-release series for that number concludes; if a breaking change surfaces during pre-release, restart at `MAJOR+1.0.0` and run pre-release again.
+
+**When shipping releases only** (the common case): use plain digits and do not manufacture a pre-release number. Opening the pre-release channel is the release manager's call — open it when external trial or staged validation is needed, otherwise stay purely numeric.
 
 ## 3. Version Decision Record Template
 
@@ -26,31 +51,30 @@ Pre-release format: `vMAJOR.MINOR.PATCH-alpha.N` / `-beta.N` / `-rc.N`, with the
 ## Version Decision: {{X.Y.Z}}
 
 - Decision date: {{YYYY-MM-DD}}
-- Decision maker: {{姓名}}
+- Decision maker: {{name}}
 - Current version: {{X.Y.Z}}
 - Target version: {{X.Y.Z}}
 - Increment position: {{MAJOR / MINOR / PATCH}}
-- Basis: {{列举触发的提交类型与变更内容}}
+- Basis: {{list the triggering commit types and changes}}
 
 | Change | Commit Type | Related Requirement | Breaks Compatibility |
 | --- | --- | --- | --- |
-| {{变更描述}} | {{feat / fix / BREAKING CHANGE}} | {{REQ-NNN}} | {{是 / 否}} |
+| {{change description}} | {{feat / fix / BREAKING CHANGE}} | {{REQ-NNN}} | {{yes / no}} |
 
-- Breaking change handling: {{迁移指南链接 / 不适用}}
-- Changelog entry: {{链接}}
-- Tag: {{vX.Y.Z}}
-- Release check: {{已通过 / 待通过}}
+- Breaking change handling: {{migration guide link / not applicable}}
+- Changelog entry: {{link}}
+- Tag: {{X.Y.Z}}
+- Release check: {{passed / pending}}
 ```
 
 ## 4. Version Ledger Template
 
 ```markdown
-# Version Ledger: {{项目名称}}
+# Version Ledger: {{project name}}
 
 | Version | Release Date | Type | Main Changes | Tag | Changelog | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| {{X.Y.Z}} | {{YYYY-MM-DD}} | {{主版本 / 次版本 / 修订}} | {{一句话}} | {{vX.Y.Z}} | {{链接}} | {{当前 / 历史 / 已废弃}} |
-| {{X.Y.Z-rc.1}} | {{YYYY-MM-DD}} | Pre-release | {{一句话}} | {{vX.Y.Z-rc.1}} | {{链接}} | Superseded |
+| {{X.Y.Z}} | {{YYYY-MM-DD}} | {{major / minor / patch}} | {{one sentence}} | {{X.Y.Z}} | {{link}} | {{current / historical / deprecated}} |
 
 Status: Current / Historical / Deprecated / Superseded
 ```
@@ -65,7 +89,8 @@ Status: Current / Historical / Deprecated / Superseded
 | Basis | Yes | List | List the triggering changes; "routine update" is prohibited | `Added TOML support` |
 | Breaking change handling | Conditionally required | Link | Required when MAJOR is incremented | `[Migration Guide]` |
 | Changelog entry | Yes | Link | Points to the corresponding version section | `[1.3.0]` |
-| Tag | Yes | `vX.Y.Z` | One-to-one correspondence with the version number | `v1.3.0` |
+| Tag | Yes | `X.Y.Z` | One-to-one with the version number, no `v` | `1.3.0` |
+| Version source of truth | Yes | Path | The single authoritative version file | `VERSION` / `package.json` |
 | Release date | Yes | `YYYY-MM-DD` | Based on the tag date | `2026-11-20` |
 | Status | Yes | Enum | Current / Historical / Deprecated / Superseded | `Current` |
 
@@ -74,19 +99,25 @@ Status: Current / Historical / Deprecated / Superseded
 1. **Single-position increment**: Increment only one position per release; when feat and BREAKING CHANGE coexist, take the highest position (MAJOR), and fold the remaining changes into that version.
 2. **Centralized breaking changes**: Merge multiple breaking changes into the same major version release, avoiding consecutive MAJOR increments.
 3. **No reuse**: Released version numbers are permanently occupied; when withdrawing a release, increment PATCH to release a revision, do not reuse the original number.
-4. **Pre-release**: `alpha` for internal validation, `beta` for public trial, `rc` for release candidate; every level must pass CI.
-5. **Consistency check**: The version number must be consistent in five places: tag, changelog, Release Notes, deployment record, and version ledger; if inconsistent, the tag prevails and the others are corrected.
+4. **Dual-channel principle**: A release must be digits-only; internal, beta, and release-candidate builds may carry `-alpha.N` / `-beta.N` / `-rc.N`. Pre-release is never a permanent form — once validated, ship the same number as a digits-only release.
+5. **Consistency check**: The version number must be consistent in six places: source of truth, tag, changelog, Release Notes, deployment record, and version ledger. If inconsistent, the source of truth prevails and the rest are corrected.
 6. **Linkage**: The increment basis comes from the type in [Commit Message Specification](./commit-message-specification.md); external descriptions are in [Changelog Specification](./changelog-specification.md); the upgrade path is in [Migration Guide Specification](./migration-guide-specification.md).
 
 Common mistakes:
 
 | Incorrect Wording | Problem | Correction |
 | --- | --- | --- |
-| `v2026.11` | Uses date as the semantic subject | Change to `v2.1.0` |
+| `0.1.0` / `0.0.1` | Starting point is not 1.0.0 | Write `1.0.0` for the first release |
+| Shipping `1.2.0-beta.1` as the released version | Pre-release mistaken for a release | Validate it, then ship `1.2.0`; `-beta.1` is for testers only |
+| Ad-hoc pre-release labels (`-test`, `-dev`, `-pre`) | Channel semantics unclear | Use `-alpha.N` / `-beta.N` / `-rc.N` |
+| `1.2.0-beta` without a sequence number | Multiple rounds of the same number are indistinguishable | Add the number: `-beta.1`, `-beta.2` |
+| `v1.3.0` written into `VERSION` / badges | Carries a `v` prefix | Use plain digits `1.3.0`; the tag has no `v` either |
+| `v2026.11` | Uses date as the semantic subject | Change to `2.1.0` |
 | Two positions incremented in the same release | Semantic confusion | Increment only the highest position |
+| Bumping a high position without resetting lower ones (`1.9.2 → 2.0.2`) | Implies two extra patches that do not exist | Bump to `2.0.0` |
 | Reusing a withdrawn version number | Artifacts cannot be distinguished | Increment PATCH to release a revision |
 | MAJOR increment without a migration guide | Users cannot upgrade | Add a migration guide and link it |
-| Version number exists only in the tag | Ledger and log inconsistent | Sync all five places |
+| Version number exists only in the tag | Ledger and log inconsistent | Sync all six places |
 
 ## 7. Complete Example
 
@@ -105,9 +136,9 @@ Common mistakes:
 | Configuration file pathification | BREAKING CHANGE | REQ-021 | Yes |
 | Added TOML parsing | feat | REQ-001 | No |
 
-- Breaking change handling: [Migration Guide v2.0]
+- Breaking change handling: [Migration Guide 2.0]
 - Changelog entry: [2.0.0]
-- Tag: v2.0.0
+- Tag: 2.0.0
 - Release check: Passed
 ```
 

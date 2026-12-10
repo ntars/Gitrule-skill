@@ -15,7 +15,7 @@
 ```markdown
 # Code Style Convention: {{项目名称}}
 
-Config Version: {{v1.0}} ｜ Languages & Versions: {{如 TypeScript 5.x}} ｜ Formatter: {{如 Prettier 3.x}}
+Config Version: {{1.0}} ｜ Languages & Versions: {{如 TypeScript 5.x}} ｜ Formatter: {{如 Prettier 3.x}}
 
 ## Formatting Rules (Tool-Enforced)
 | Rule | Value | Tool Config Key | Negotiable |
@@ -52,14 +52,14 @@ Config Version: {{v1.0}} ｜ Languages & Versions: {{如 TypeScript 5.x}} ｜ Fo
 ## Exception List
 | Scenario | Exception Rule | Approver | Validity |
 | --- | --- | --- | --- |
-| {{如生成代码}} | {{不参与格式化}} | {{姓名}} | {{至 v2.0}} |
+| {{如生成代码}} | {{不参与格式化}} | {{姓名}} | {{至 2.0}} |
 ```
 
 ## 3. Configuration Field Definitions
 
 | Field | Required | Type | Filling Notes | Example |
 | --- | --- | --- | --- | --- |
-| Config version | Yes | Text | Incremented when style rules change | `v1.0` |
+| Config version | Yes | Text | Incremented when style rules change | `1.0` |
 | Languages & versions | Yes | Text | Specify the major version to avoid rule drift | `TypeScript 5.x` |
 | Formatter | Yes | Text | Consistent with the version in the lockfile | `Prettier 3.2` |
 | Rule value | Yes | Enum / Number | Must be unique; "it depends" is prohibited | `2 spaces` |
@@ -67,7 +67,7 @@ Config Version: {{v1.0}} ｜ Languages & Versions: {{如 TypeScript 5.x}} ｜ Fo
 | Naming good example | Yes | Code | Selected from existing project code | `parseConfig` |
 | Naming bad example | Yes | Code | Must be a realistic, commonly mistaken form | `configParse` |
 | TODO owner | Yes | Text | Writing "team" is prohibited | `Zhang San` |
-| Exception validity | Yes | Version / Date | Must be reviewed on expiry | `Until v2.0` |
+| Exception validity | Yes | Version / Date | Must be reviewed on expiry | `Until 2.0` |
 
 ## 4. Filling Instructions
 
@@ -93,7 +93,7 @@ Common mistakes:
 ```markdown
 # Code Style Convention: markdown-lint-cli
 
-Config Version: v1.0 ｜ Languages & Versions: TypeScript 5.x ｜ Formatter: Prettier 3.2
+Config Version: 1.0 ｜ Languages & Versions: TypeScript 5.x ｜ Formatter: Prettier 3.2
 
 ## Formatting Rules (Tool-Enforced)
 | Rule | Value | Tool Config Key | Negotiable |
@@ -114,12 +114,12 @@ Config Version: v1.0 ｜ Languages & Versions: TypeScript 5.x ｜ Formatter: Pre
 ## Comment Rules
 - Cases requiring comments: Matching semantics of rules, workarounds for upstream API behavior.
 - Prohibited comments: Restating code, "fixed a bug", TODOs without an owner.
-- TODO format: `// TODO(Wang Wu): Replace the temporary parser — v2.0`
+- TODO format: `// TODO(Wang Wu): Replace the temporary parser — 2.0`
 
 ## Exception List
 | Scenario | Exception Rule | Approver | Validity |
 | --- | --- | --- | --- |
-| fixtures directory | Not formatted | Li Si | Until v2.0 |
+| fixtures directory | Not formatted | Li Si | Until 2.0 |
 ```
 
 ## Related Files

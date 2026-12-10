@@ -30,7 +30,7 @@ Configuration item list, API definitions, directory structure, performance test 
 | One-sentence positioning | Includes a category word and a qualifier, does not pile up adjectives, no more than 60 characters | `A Markdown specification checking CLI tool for technical documentation teams` |
 | Repository description (native language and English) | The native language and English each form an independent sentence, each no more than 120 characters, and a slogan must not replace the description | `中文：检查 Markdown 文档结构的命令行工具` / `English: A CLI tool for checking Markdown document structure` |
 | Topics | All lowercase English, words joined with `-`, fill all 20 slots, fully covering language, form, use, ecosystem, and scenario | `go cli markdown linter developer-tools` |
-| Technology stack | State the primary language, framework, and runtime version constraints; do not write "latest version" | `Go >= 1.22; Cobra v1.8.x` |
+| Technology stack | State the primary language, framework, and runtime version constraints; do not write "latest version" | `Go >= 1.22; Cobra 1.8.x` |
 | Dependency list | Each item includes version, license, copyright holder, and official address; items of unknown origin are marked as unconfirmed | See the dependency list table template in Appendix C |
 | License type | Use an SPDX identifier, not vague phrases such as "open source" or "free to use" | `MIT` |
 | Installation and running methods | Give the current working directory, the full command, and a verifiable expected output | Run `go install ./cmd/mdlint` in the repository root; the version number is output |

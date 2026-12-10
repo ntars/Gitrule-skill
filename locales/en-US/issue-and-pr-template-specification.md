@@ -132,7 +132,7 @@ body:
     id: version
     attributes:
       label: Project version
-      placeholder: v1.0.0
+      placeholder: 1.0.0
     validations:
       required: true
   - type: dropdown
@@ -269,13 +269,13 @@ The build succeeds and outputs the `dist/` directory.
 
 ## Reproduction Steps
 
-1. Check out the v1.0.0 tag
+1. Check out the 1.0.0 tag
 2. Run `npm ci`
 3. Run `npm run build` and observe exit code 1
 
 ## Project Version
 
-v1.0.0
+1.0.0
 
 ## Operating System
 

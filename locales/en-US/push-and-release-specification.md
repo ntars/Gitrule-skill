@@ -22,9 +22,10 @@
 
 ## 3. Tag and Release
 
-13. Tag format `vMAJOR.MINOR.PATCH`, must be annotated: `git tag -a v1.0.0 -m "release: 1.0.0"`.
-14. Tag only after CI is green and Release Notes are ready.
-15. Breaking changes must use `feat!:` or `BREAKING CHANGE:`, and a migration method must be given in the CHANGELOG.
+13. Tag format is plain digits `MAJOR.MINOR.PATCH`, must be annotated: `git tag -a 1.0.0 -m "release: 1.0.0"`; **no `v` prefix**.
+14. Pre-release tags follow the same rule: `1.1.0-beta.1`, created with `git tag -a 1.1.0-beta.1 -m "prerelease: 1.1.0-beta.1"`, flagged as prerelease on GitHub, and followed by a separate `1.1.0` tag once validated.
+15. Tag only after CI is green and Release Notes are ready.
+16. Breaking changes must use `feat!:` or `BREAKING CHANGE:`, and a migration method must be given in the CHANGELOG.
 
 ## 4. Phase 6 · Post-Push
 
@@ -36,8 +37,8 @@
 
 ## 5. Incident Handling
 
-16. **Key already pushed**: Immediately rotate → clean with `git filter-repo` → force-pushing a protected branch requires the administrator process → announce.
-17. **Large file pushed by mistake**: Migrate to LFS or rewrite history; deleting the file only is not sufficient.
+17. **Key already pushed**: Immediately rotate → clean with `git filter-repo` → force-pushing a protected branch requires the administrator process → announce.
+18. **Large file pushed by mistake**: Migrate to LFS or rewrite history; deleting the file only is not sufficient.
 
 ## 6. GitHub Push Guide Specification
 

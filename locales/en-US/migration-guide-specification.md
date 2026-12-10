@@ -15,7 +15,7 @@ A migration guide must be provided when any of the following occurs:
 ## 2. File Location and Naming
 
 1. Minor migration notes go into the corresponding version entry in `CHANGELOG.md`.
-2. For larger changes involving multi-step operations, create a separate file under `docs/migration/`, named by version, e.g. `docs/migration/v2.md`.
+2. For larger changes involving multi-step operations, create a separate file under `docs/migration/`, named by version, e.g. `docs/migration/2.md`.
 3. A complete migration path across major versions is indexed in `docs/migration/README.md`.
 4. The README contains only migration notices and links, not the steps themselves (see [Documentation Matrix](./document-matrix.md)).
 
@@ -23,7 +23,7 @@ A migration guide must be provided when any of the following occurs:
 
 A migration guide must be organized in the following order:
 
-1. **Title and Version**: State the source version and target version, e.g. "Migrating from v1.x to v2.0".
+1. **Title and Version**: State the source version and target version, e.g. "Migrating from 1.x to 2.0".
 2. **Impact Overview**: List change categories and impact scope, stating which users must migrate.
 3. **Prerequisites**: Preparations to complete before migration, such as backups and environment version upgrades.
 4. **Change List**: List breaking changes item by item, each including "old behavior", "new behavior", and "reason for change".
@@ -109,7 +109,7 @@ Placeholder reference:
 
 | Placeholder | Required | Filling Guidelines |
 | --- | --- | --- |
-| `{{源版本}}` / `{{目标版本}}` | Yes | Consistent with the target tag, format `vX.Y.Z` |
+| `{{源版本}}` / `{{目标版本}}` | Yes | Consistent with the target tag, format `X.Y.Z` |
 | `{{适用使用者范围}}` | Yes | State which users must migrate; avoid vague wording |
 | `{{变更类别}}` | Yes | At least one of the four categories: configuration, API, runtime, directory |
 | `{{是否必须迁移}}` | Yes | State whether this change requires users to perform migration |

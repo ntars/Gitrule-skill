@@ -17,7 +17,7 @@
 ```markdown
 # Project Initiation Document: {{项目名称}}
 
-Document Version: {{v0.1}} ｜ Status: {{草稿 / 评审中 / 已批准}} ｜ Decision Maker: {{姓名}} ｜ Date: {{YYYY-MM-DD}}
+Document Version: {{0.1}} ｜ Status: {{草稿 / 评审中 / 已批准}} ｜ Decision Maker: {{姓名}} ｜ Date: {{YYYY-MM-DD}}
 
 ## One-Sentence Positioning
 Provide {{核心能力}} for {{目标用户}}, solving {{当前痛点}}.
@@ -88,7 +88,7 @@ Provide {{核心能力}} for {{目标用户}}, solving {{当前痛点}}.
 
 | Field | Required | Type | Filling Notes | Example |
 | --- | --- | --- | --- | --- |
-| Document version | Yes | Text | Semantic version or date version | `v0.1` |
+| Document version | Yes | Text | Semantic version or date version | `0.1` |
 | Status | Yes | Enum | Draft / Under review / Approved | `Under review` |
 | Decision maker | Yes | Text | Person with final authority over scope and priorities | `Zhang San` |
 | One-sentence positioning | Yes | Text | Target users + core capability + pain point, ≤60 characters | Provides front-end developers with… |
@@ -134,7 +134,7 @@ Common mistakes:
 ```markdown
 # Project Initiation Document: markdown-lint-cli
 
-Document Version: v0.1 ｜ Status: Under review ｜ Decision Maker: Li Si ｜ Date: 2026-11-18
+Document Version: 0.1 ｜ Status: Under review ｜ Decision Maker: Li Si ｜ Date: 2026-11-18
 
 ## One-Sentence Positioning
 Provide a command-line Markdown specification checking tool for Chinese technical writers, solving the problem of inconsistent documentation styles across multiple repositories with no automated validation.
@@ -155,7 +155,7 @@ Provide a command-line Markdown specification checking tool for Chinese technica
 ## Success Criteria
 | Metric | Baseline | Target Value | Verification Method | Verification Time |
 | --- | --- | --- | --- | --- |
-| Manual review time | 25 minutes/document | <5 minutes/document | Controlled experiment with 5 maintainers | Before v1.0 release |
+| Manual review time | 25 minutes/document | <5 minutes/document | Controlled experiment with 5 maintainers | Before 1.0 release |
 
 ### REQ-001: Check spacing in mixed Chinese-English text
 - Source: ISSUE-142

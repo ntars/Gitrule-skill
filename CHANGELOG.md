@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-10
+
+### Changed
+- `版本管理规范` / `version-management-specification` 引入**双通道模型**：正式版（release）版本号仍为纯数字 `主.次.修`；预发布版（prerelease）恢复 `-alpha.N` / `-beta.N` / `-rc.N`，用于内测、公测、候选发布。原「禁止预发布后缀」条款作废
+- 正式版与预发布版分列形态、tag、用途三列对照表；明确「正式版一律去后缀」（`1.4.0-rc.3` → `1.4.0`）、预发布不进 CHANGELOG 主序列、破坏性变更须回到 `主+1.0.0`
+- `推送与发布规范` / `push-and-release-specification` tag 格式改为纯数字 `MAJOR.MINOR.PATCH`，去掉 `v` 前缀；新增预发布 tag 条款（`1.1.0-beta.1` + GitHub prerelease 标记）
+- `变更日志规范` / `changelog-specification` 新增三条：`1.0.0` 小节写功能介绍而非修复项；每次 release 正文即 CHANGELOG 对应小节原文；预发布条目单列
+- 全仓中英双版 34 份文档统一去除版本示例的 `v` 前缀（tag、compare 链接、占位符 `{{vX.Y.Z}}`、字段示例表）
+
+### Removed
+- 「无后缀原则」「预发布单开仓库」等与双通道模型冲突的旧条款
+
 ## [2.0.0] - 2026-12-10
 
 ### Changed (breaking)

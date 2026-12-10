@@ -77,8 +77,8 @@ This policy does not constitute a commitment to any security guarantee; the proj
 | Placeholder | Required | Field Definition | Example |
 | --- | --- | --- | --- |
 | `{{项目名称}}` | Yes | Public project name | `FooBar` |
-| `{{当前版本}}` | Yes | Latest maintained version or `main` | `v2.3.0` |
-| `{{上一版本}}` | No | Previous version still under maintenance | `v2.2.x` |
+| `{{当前版本}}` | Yes | Latest maintained version or `main` | `2.3.0` |
+| `{{上一版本}}` | No | Previous version still under maintenance | `2.2.x` |
 | `{{是否接受}}` | Yes | Whether this version accepts security reports | `Yes` |
 | `{{真实可达的安全邮箱}}` | Yes | Email dedicated to security reports | `security@example.com` |
 | `{{私有漏洞报告地址}}` | Yes | Private report portal | `https://github.com/owner/repo/security/advisories/new` |

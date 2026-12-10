@@ -37,7 +37,7 @@
 ```markdown
 # SLO Definition: {{服务名}}
 
-Version: {{v1.0}} ｜ Owner: {{姓名}} ｜ Review Cycle: {{每季度}}
+Version: {{1.0}} ｜ Owner: {{姓名}} ｜ Review Cycle: {{每季度}}
 
 ## Service Boundaries
 - Service Responsibility: {{一句话}}
@@ -124,7 +124,7 @@ Common Mistakes:
 ```markdown
 # SLO Definition: lint-api
 
-Version: v1.0 ｜ Owner: Wang Wu ｜ Review Cycle: Quarterly
+Version: 1.0 ｜ Owner: Wang Wu ｜ Review Cycle: Quarterly
 
 ## SLI Definition
 | SLI | Definition | Calculation Method | Data Source |

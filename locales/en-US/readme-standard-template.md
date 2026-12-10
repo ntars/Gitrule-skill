@@ -489,7 +489,7 @@ The table lists all placeholders appearing in the template body. They are arrang
 | `{{未实现原因}}` | Reason for not implementing | Low priority | No |
 | `{{计划状态}}` | Planned status (for unimplemented features and roadmap) | Scheduled | No |
 | `{{计划项}}` | Roadmap planned item | Support configuration file hot reload | No |
-| `{{目标版本}}` | Target version of the planned item | `v1.3.0` | No |
+| `{{目标版本}}` | Target version of the planned item | `1.3.0` | No |
 | `{{搭建步骤}}` | Development environment setup steps or link | See CONTRIBUTING.md | No |
 | `{{说明}}` | Branching model description | Create `feat` branches from `main` | No |
 | `{{Conventional Commits 等}}` | Commit convention description | Conventional Commits | No |

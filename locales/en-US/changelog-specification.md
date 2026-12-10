@@ -10,6 +10,9 @@
 4. Every change is user-facing, must state the impact and migration method, and must not include internal refactoring details.
 5. Breaking changes must be marked `BREAKING CHANGE:` and provide migration steps (see the [Migration Guide Specification](./migration-guide-specification.md)).
 6. Version numbers must be consistent with tags and Release Notes; breaking changes must correspond to `feat!:` or `BREAKING CHANGE:` in the commit message.
+7. **The `1.0.0` section is a feature introduction, not a fix list**: before the first release there is no "previous version", so entries should be organized around "what this software can do" for a first-time user; the six-category grouping may be reduced to `Added` alone or grouped by capability area. Fix-and-change phrasing starts at `1.0.1`.
+8. **Each release's body is the corresponding section verbatim**: do not write separate marketing copy that drifts from the changelog. The release script should extract that version's section from `CHANGELOG.md` as the Release Notes body.
+9. **Pre-releases listed separately**: entries for `-alpha.N` / `-beta.N` / `-rc.N` go into a "Pre-release" section or stay out of the main sequence, and are merged into the `X.Y.Z` section only when that number ships as a release.
 
 ## 2. Changelog Template
 
@@ -44,8 +47,8 @@ This file records all user-facing changes. The format follows Keep a Changelog, 
 - {{变更条目}}
 - {{BREAKING CHANGE: 原行为 → 新行为；迁移步骤见链接}}
 
-[Unreleased]: https://github.com/{{owner}}/{{repo}}/compare/v{{X.Y.Z}}...HEAD
-[{{X.Y.Z}}]: https://github.com/{{owner}}/{{repo}}/compare/v{{prev}}...v{{X.Y.Z}}
+[Unreleased]: https://github.com/{{owner}}/{{repo}}/compare/{{X.Y.Z}}...HEAD
+[{{X.Y.Z}}]: https://github.com/{{owner}}/{{repo}}/compare/{{prev}}...{{X.Y.Z}}
 ```
 
 ## 3. Entry Template
@@ -66,9 +69,9 @@ This file records all user-facing changes. The format follows Keep a Changelog, 
 | Group type | Yes | Enumeration | One of the six categories; omit the whole section if there are no entries of that category | `Fixed` |
 | Change description | Yes | Text | Starts with a verb, user-facing, states the value | `Added GFM table checking` |
 | Impact | Conditionally required | Text | Required for behavior changes, deprecations, removals, and breaking changes | `Old configuration file must be renamed` |
-| Migration | Conditionally required | Text | Required for breaking changes, pointing to the migration guide | `See migration guide v1.0` |
+| Migration | Conditionally required | Text | Required for breaking changes, pointing to the migration guide | `See migration guide 1.0` |
 | BREAKING CHANGE | Conditionally required | Marker | Required for breaking changes, placed at the beginning of the entry | `BREAKING CHANGE:` |
-| Compare link | Yes | URL | Every version section must provide a compare link | `compare/v1.1.0...v1.2.0` |
+| Compare link | Yes | URL | Every version section must provide a compare link | `compare/1.1.0...1.2.0` |
 | Related REQ | No | List | Facilitates comparison with the requirements traceability matrix | `REQ-007` |
 
 ## 5. Filling Instructions
@@ -77,7 +80,7 @@ This file records all user-facing changes. The format follows Keep a Changelog, 
 2. **Start with a verb**: use "Add", "Support", "Fix", "Remove", "Deprecate", "Adjust"; do not use "Updated" or "Did some".
 3. **Prohibited content**: entries without dates, internal refactoring, development plans, roadmap content, and vague expressions ("optimize experience", "fix several issues").
 4. **Breaking changes**: must have all four of the `BREAKING CHANGE:` marker, impact statement, migration steps, and migration guide link; none may be missing.
-5. **Deprecated items**: must state the replacement and the planned version for removal, for example "will be removed in v2.0".
+5. **Deprecated items**: must state the replacement and the planned version for removal, for example "will be removed in 2.0".
 6. **Unreleased**: registered immediately after merging, not accumulated and written on release day.
 7. **Consistency**: version numbers and release dates must be consistent across tags, Release Notes, and deployment records; if inconsistent, the tag prevails and the other three are corrected.
 
@@ -104,15 +107,15 @@ Common mistakes:
 - BREAKING CHANGE: The configuration file name changed from `.mdlint.json` to `.mdlintrc.json`. The old file will no longer be read; see the [Migration Guide](./migration-guide-specification.md) for migration steps.
 
 ### Deprecated
-- The `--format=table` parameter will be removed in v2.0; use `--reporter=table` instead.
+- The `--format=table` parameter will be removed in 2.0; use `--reporter=table` instead.
 
 ### Fixed
 - Fixed the false positive when Chinese punctuation is adjacent to an English word.
 
 ### Security
-- Fixed the issue where the rule plugin loading path could be overridden by external input; all users are advised to upgrade to v1.0.0.
+- Fixed the issue where the rule plugin loading path could be overridden by external input; all users are advised to upgrade to 1.0.0.
 
-[1.0.0]: https://github.com/example/markdown-lint-cli/compare/v0.9.3...v1.0.0
+[1.0.0]: https://github.com/example/markdown-lint-cli/compare/0.9.3...1.0.0
 ```
 
 ## Related Files

@@ -115,7 +115,7 @@ Iteration Period: 2026-11-10 ~ 2026-11-21 ｜ Facilitator: Li Si ｜ Participant
 ## 1. Goal Review
 | Iteration Goal | Source | Achievement | Basis |
 | --- | --- | --- | --- |
-| Release v1.0.0 core rules | Roadmap S12 | Achieved | tag v1.0.0 released |
+| Release 1.0.0 core rules | Roadmap S12 | Achieved | tag 1.0.0 released |
 | Requirement coverage 100% | Charter G1 | Partially Achieved | 13/14 mandatory requirements closed |
 
 ## 2. Data Snapshot

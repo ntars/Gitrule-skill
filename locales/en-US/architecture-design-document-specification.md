@@ -16,7 +16,7 @@
 ```markdown
 # Architecture Design: {{项目名称}}
 
-Document version: {{v1.0}} ｜ Corresponding code version: {{tag}} ｜ Last verified date: {{YYYY-MM-DD}}
+Document version: {{1.0}} ｜ Corresponding code version: {{tag}} ｜ Last verified date: {{YYYY-MM-DD}}
 
 ## System Context
 - System responsibility: {{一句话说明系统边界内的责任}}
@@ -91,7 +91,7 @@ Document version: {{v1.0}} ｜ Corresponding code version: {{tag}} ｜ Last veri
 
 | Field | Required | Type | Filling guidelines | Example |
 | --- | --- | --- | --- | --- |
-| Corresponding code version | Yes | tag | Consistent with the tag in [Version Management Specification](./version-management-specification.md) | `v1.2.0` |
+| Corresponding code version | Yes | tag | Consistent with the tag in [Version Management Specification](./version-management-specification.md) | `1.2.0` |
 | Last verified date | Yes | Date | Must be updated after every code change | `2026-11-18` |
 | Module unique responsibility | Yes | Text | One thing per module | `Parse and validate Markdown rules` |
 | Not responsible for | Yes | Text | State boundaries clearly to prevent responsibility drift | `Not responsible for text rewriting` |

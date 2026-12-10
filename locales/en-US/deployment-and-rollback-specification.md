@@ -17,7 +17,7 @@
 ```markdown
 # Deployment Checklist: {{项目名称}} {{版本号}}
 
-Version: {{vX.Y.Z}} ｜ Tag: {{vX.Y.Z}} ｜ Target Environment: {{预发布 / 生产}} ｜ Planned Time: {{YYYY-MM-DD HH:MM}}
+Version: {{X.Y.Z}} ｜ Tag: {{X.Y.Z}} ｜ Target Environment: {{预发布 / 生产}} ｜ Planned Time: {{YYYY-MM-DD HH:MM}}
 
 ## Pre-checks
 - [ ] CI all green, workflow run URL: {{URL}}
@@ -51,11 +51,11 @@ Version: {{vX.Y.Z}} ｜ Tag: {{vX.Y.Z}} ｜ Target Environment: {{预发布 / �
 | Actual deployment time | {{YYYY-MM-DD HH:MM}} |
 | Operator | {{姓名}} |
 | Approver | {{姓名}} |
-| Actual version number | {{vX.Y.Z}} |
+| Actual version number | {{X.Y.Z}} |
 | Result | {{成功 / 回滚 / 中止}} |
 
 ## Rollback Plan
-- Rollback target version: {{vX.Y.Z}}
+- Rollback target version: {{X.Y.Z}}
 - Trigger condition: {{错误率 > X% 持续 N 分钟 / 冒烟失败 / 数据异常}}
 - Decision maker: {{姓名}}
 - Rollback steps: {{具体命令或操作}}
@@ -65,10 +65,10 @@ Version: {{vX.Y.Z}} ｜ Tag: {{vX.Y.Z}} ｜ Target Environment: {{预发布 / �
 ## 3. Deployment Record Template
 
 ```markdown
-## {{YYYY-MM-DD}} {{vX.Y.Z}} → {{环境}}
+## {{YYYY-MM-DD}} {{X.Y.Z}} → {{环境}}
 
-- Version number: {{vX.Y.Z}}
-- Tag: {{vX.Y.Z}}
+- Version number: {{X.Y.Z}}
+- Tag: {{X.Y.Z}}
 - Time: {{HH:MM}}
 - Operator / Approver: {{姓名 / 姓名}}
 - Change summary: {{一句话}}
@@ -82,13 +82,13 @@ Version: {{vX.Y.Z}} ｜ Tag: {{vX.Y.Z}} ｜ Target Environment: {{预发布 / �
 
 | Field | Required | Type | Filling Guidance | Example |
 | --- | --- | --- | --- | --- |
-| Tag | Yes | Text | Exactly consistent with the tag in [Version Management Specification](./version-management-specification.md) | `v1.2.0` |
+| Tag | Yes | Text | Exactly consistent with the tag in [Version Management Specification](./version-management-specification.md) | `1.2.0` |
 | Target environment | Yes | Enum | Staging / Production; configurations must not be mixed | `Production` |
 | Change Item.Type | Yes | Enum | Add / Modify / Remove | `Modify` |
 | Related requirement | Yes | List | REQ number; write "None" if no requirement change | `REQ-007` |
 | Canary ratio | No | Percentage | Required during gradual rollout | `10% → 50% → 100%` |
 | Judgment condition | Yes | Threshold | Observable and determinable | `HTTP 200` |
-| Actual version number | Yes | Text | If different from the planned version, explain the reason | `v1.2.1` |
+| Actual version number | Yes | Text | If different from the planned version, explain the reason | `1.2.1` |
 | Rollback trigger condition | Yes | Threshold + Duration | Expressions like "feels abnormal" are prohibited | `Error rate >1% for 5 minutes` |
 | Data compatibility | Yes | Text | Clearly state whether data rollback is needed | `No data rollback needed` |
 
@@ -115,9 +115,9 @@ Common mistakes:
 ## 6. Complete Example
 
 ```markdown
-# Deployment Checklist: markdown-lint-cli v1.0.0
+# Deployment Checklist: markdown-lint-cli 1.0.0
 
-Version: v1.0.0 ｜ Tag: v1.0.0 ｜ Target Environment: Production ｜ Planned Time: 2026-11-20 10:00
+Version: 1.0.0 ｜ Tag: 1.0.0 ｜ Target Environment: Production ｜ Planned Time: 2026-11-20 10:00
 
 ## Pre-checks
 - [x] CI all green: https://github.com/example/markdown-lint-cli/actions/runs/123
@@ -135,7 +135,7 @@ Version: v1.0.0 ｜ Tag: v1.0.0 ｜ Target Environment: Production ｜ Planned T
 | CLI report output | Modify | Report module | REQ-007 | Execute TC-012 |
 
 ## Execution Steps
-1. Pull the v1.0.0 tag and verify the checksum
+1. Pull the 1.0.0 tag and verify the checksum
 2. Canary 10%, observe for 10 minutes
 3. Ramp up to 100% after the error rate is <0.1%
 
@@ -147,10 +147,10 @@ Version: v1.0.0 ｜ Tag: v1.0.0 ｜ Target Environment: Production ｜ Planned T
 | Error rate | <0.1% | Monitoring dashboard | Pass |
 
 ## Rollback Plan
-- Rollback target version: v0.9.3
+- Rollback target version: 0.9.3
 - Trigger condition: Error rate >1% for 5 minutes
 - Decision maker: Li Si
-- Rollback steps: Switch the deployment tag to v0.9.3 and run the data compatibility check
+- Rollback steps: Switch the deployment tag to 0.9.3 and run the data compatibility check
 - Data compatibility: No database changes, no data rollback needed
 ```
 

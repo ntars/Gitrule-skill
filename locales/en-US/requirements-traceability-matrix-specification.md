@@ -16,11 +16,11 @@
 ```markdown
 # Requirements Traceability Matrix: {{项目名称}}
 
-Version: {{vX.Y.Z}} ｜ Updated by: {{姓名}} ｜ Last checked: {{YYYY-MM-DD}}
+Version: {{X.Y.Z}} ｜ Updated by: {{姓名}} ｜ Last checked: {{YYYY-MM-DD}}
 
 | Requirement ID | Requirement Title | Priority | Initiation Goal | Architecture Decision | Design Document | Implementation PR | Test Case | Release Version | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| REQ-001 | {{标题}} | Must | G1 | ADR-0002 | docs/api.md#check | #12 | TC-001, TC-002 | v1.0.0 | Verified |
+| REQ-001 | {{标题}} | Must | G1 | ADR-0002 | docs/api.md#check | #12 | TC-001, TC-002 | 1.0.0 | Verified |
 | REQ-002 | {{标题}} | Should | G2 | — | — | #15 | TC-005 | — | Implemented |
 | REQ-003 | {{标题}} | Must | G1 | ADR-0003 | docs/architecture.md#flow | — | — | — | Pending Implementation |
 
@@ -37,7 +37,7 @@ Status: Pending Confirmation / Confirmed / Pending Implementation / Implemented 
 | Architecture Decision | ADR-0002 | REQ-001, REQ-004 |
 | Test Case | TC-001 | REQ-001 |
 | Implementation PR | #12 | REQ-001, REQ-007 |
-| Release Version | v1.0.0 | REQ-001, REQ-002 |
+| Release Version | 1.0.0 | REQ-001, REQ-002 |
 ```
 
 ## 4. Change Record Template
@@ -61,7 +61,7 @@ Status: Pending Confirmation / Confirmed / Pending Implementation / Implemented 
 | Design Document | No | `path#anchor` | Precise to the section anchor | `docs/api.md#check` |
 | Implementation PR | No | `#number` | PR number, not a commit hash | `#12` |
 | Test Case | Yes | `TC-NNN` list | At least one; if none, explain the reason | `TC-001` |
-| Release Version | No | `vX.Y.Z` | Consistent with the tag | `v1.0.0` |
+| Release Version | No | `X.Y.Z` | Consistent with the tag | `1.0.0` |
 | Status | Yes | Enum | One of seven states, forward only, except for deprecation | `Verified` |
 | Change Record.Scope of Impact | Yes | Text | List the affected ADRs, PRs, and TCs | `ADR-0002, TC-001` |
 
@@ -89,19 +89,19 @@ Common mistakes:
 ```markdown
 # Requirements Traceability Matrix: markdown-lint-cli
 
-Version: v1.0.0 ｜ Updated by: Wang Wu ｜ Last checked: 2026-11-20
+Version: 1.0.0 ｜ Updated by: Wang Wu ｜ Last checked: 2026-11-20
 
 | Requirement ID | Requirement Title | Priority | Initiation Goal | Architecture Decision | Design Document | Implementation PR | Test Case | Release Version | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| REQ-001 | CJK/English spacing check | Must | G1 | ADR-0002 | docs/api.md#rules-spacing | #12 | TC-001, TC-002 | v1.0.0 | Released |
-| REQ-002 | JSON report output | Should | G1 | — | docs/api.md#reporter | #15 | TC-011 | v1.0.0 | Released |
+| REQ-001 | CJK/English spacing check | Must | G1 | ADR-0002 | docs/api.md#rules-spacing | #12 | TC-001, TC-002 | 1.0.0 | Released |
+| REQ-002 | JSON report output | Should | G1 | — | docs/api.md#reporter | #15 | TC-011 | 1.0.0 | Released |
 | REQ-003 | Editor plugin integration | Could | G2 | To be supplemented | To be supplemented | — | To be supplemented | — | Pending Confirmation |
 
 ## Change Record
 
 | Date | Requirement ID | Change Content | Reason | Scope of Impact | Decision Maker |
 | --- | --- | --- | --- | --- | --- |
-| 2026-11-15 | REQ-003 | Priority: Should → Could | Insufficient schedule for v1.0 | ADR-0005, TC-020 | Li Si |
+| 2026-11-15 | REQ-003 | Priority: Should → Could | Insufficient schedule for 1.0 | ADR-0005, TC-020 | Li Si |
 ```
 
 ## Related Files

@@ -34,7 +34,7 @@ Spaces and special characters in the URL path must be escaped. The rules are as 
 
 | Input Character | URL Notation | Example |
 | --- | --- | --- |
-| Space | `_` or `%20` | `v0.1 prototype` → `v0.1%20prototype` |
+| Space | `_` or `%20` | `0.1 prototype` → `0.1%20prototype` |
 | Underscore `_` | `__` (double underscore) | `my_label` → `my__label` |
 | Hyphen `-` | `--` (double hyphen) | `dev-build` → `dev--build` |
 
@@ -44,7 +44,7 @@ The prototype example provided by the user conforms to this syntax and can be us
 ![Status](https://img.shields.io/badge/status-v0.1%20prototype-8957e5?style=flat-square)
 ```
 
-Its meaning is: label `status`, message `v0.1 prototype` (space encoded as `%20`), color `8957e5` (hexadecimal purple), style `flat-square`.
+Its meaning is: label `status`, message `0.1 prototype` (space encoded as `%20`), color `8957e5` (hexadecimal purple), style `flat-square`.
 
 ### 1.3 Markdown Embedding Format
 
@@ -121,8 +121,8 @@ Three- or six-digit hexadecimal is supported, and the `#` prefix may be omitted 
 | --- | --- | --- |
 | Build passing, tests passing | `brightgreen` / `success` | `passing` |
 | Build failing | `red` / `critical` | `failing` |
-| Stable version | `blue` | `v1.2.0` |
-| Pre-release, prototype | Custom purple `8957e5` / `orange` | `v0.1 prototype` |
+| Stable version | `blue` | `1.2.0` |
+| Pre-release, prototype | Custom purple `8957e5` / `orange` | `0.1 prototype` |
 | License | `blue` / `green` | `MIT` |
 | Documentation status | `yellowgreen` | `docs` |
 | Deprecated, unmaintained | `red` / `inactive` | `deprecated` |
